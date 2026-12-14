@@ -1,0 +1,93 @@
+:root {
+  --ink: #3d3228;
+  --paper: #fbf7ef;
+  --paper-edge: #efe6d4;
+  --accent: #4a7a3a;
+  --link: #2f6fed;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--paper), var(--paper-edge));
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Noto Sans JP", "Hiragino Sans", "PingFang TC",
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.lang-switch a {
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1.5px solid #c9d8c0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lang-switch a[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 24px rgba(40, 30, 20, 0.08);
+}
+
+h1 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.meta {
+  color: #6b5d4f;
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 26px 0 8px;
+  color: var(--accent);
+}
+
+p { margin: 0 0 12px; }
+
+a.mail {
+  color: var(--link);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  color: #6b5d4f;
+}
