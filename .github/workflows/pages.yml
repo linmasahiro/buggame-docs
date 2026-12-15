@@ -1,4 +1,4 @@
-# 靜態 HTML 部署到 GitHub Pages（避開預設 Jekyll dynamic build 失敗）
+# 靜態 HTML 部署到 GitHub Pages
 name: Deploy GitHub Pages
 
 on:
@@ -16,21 +16,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Prepare site files
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -R privacy support _site/
+          # 確認內容（勿上傳 .git / .github）
+          find _site -type f | sort
 
       - uses: actions/configure-pages@v5
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          # 此 repo 根目錄就是網站（index.html、privacy/）
-          path: .
+          path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
