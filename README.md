@@ -1,13 +1,18 @@
 # buggame-docs（GitHub Pages）
 
-靜態隱私權政策網站。
+靜態隱私權政策與支援頁網站。
 
 ## 目錄
 
 - `/` → 導向繁中隱私權頁
-- `/privacy/zh-Hant.html`
-- `/privacy/en.html`
-- `/privacy/ja.html`
+- `/privacy/zh-Hant.html`、`/privacy/en.html`、`/privacy/ja.html`
+- `/support/` → 導向繁中支援頁（**App Store「支援 URL」建議填這個**）
+- `/support/zh-Hant.html`、`/support/en.html`、`/support/ja.html`
+
+### 上架建議填寫
+
+- 支援 URL：`https://linmasahiro.github.io/buggame-docs/support/`
+- 隱私權政策 URL：`https://linmasahiro.github.io/buggame-docs/privacy/zh-Hant.html`
 
 ## Pages 設定（重要）
 
